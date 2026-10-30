@@ -2,6 +2,8 @@
 
 A set of systemd templates that start your robot's ROS 2 stack at boot with no login, bring up the CAN bus, restart the stack if it crashes, and stop it cleanly.
 
+![When the robot powers on, the CAN bus and network come up, then the startup service runs the robot stack and restarts it if it crashes](docs/images/overview.svg)
+
 The included files are an example for an AgileX LIMO and an AgileX SCOUT Mini. Edit them to fit your robot.
 
 | File                     | Installed to                                  | Purpose                                                                                                              |

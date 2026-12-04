@@ -15,23 +15,17 @@ Each robot has its own folder of files: `agilex_limo/` for an AgileX LIMO and `a
 
 ## Installation
 
-Installs as a system-wide template service in `/etc/systemd/system`. The user name after the `@` is the user the stack runs as, so it works for any user. Run these from the repo root as the user that owns the ROS 2 workspace, replacing `agilex_limo` with your robot's folder:
+Installs as a system-wide template service in `/etc/systemd/system`. The user name after the `@` is the user the stack runs as, so it works for any user. Run your robot's install script as the user that owns the ROS 2 workspace (not with `sudo`, the script asks for it when needed):
 
 ```bash
-sudo cp agilex_limo/stack_startup.sh /usr/local/bin/stack_startup.sh
-sudo cp stack_startup@.service /etc/systemd/system/stack_startup@.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now stack_startup@$USER
+./agilex_limo/install.sh
 ```
+
+Each `install.sh` is a short list of commands: it copies the robot's `stack_startup.sh` and the shared `stack_startup@.service`, then enables and starts `stack_startup@$USER`.
 
 ### CAN bus (optional)
 
-Only needed if your robot talks over CAN. The file is read by `systemd-networkd`, which is disabled by default on Ubuntu, so enable it too:
-
-```bash
-sudo cp agilex_scoutmini/80-can-bringup.network /etc/systemd/network/80-can-bringup.network
-sudo systemctl enable --now systemd-networkd
-```
+Only needed if your robot talks over CAN, like the SCOUT Mini. `./agilex_scoutmini/install.sh` also copies `80-can-bringup.network` to `/etc/systemd/network/` and enables `systemd-networkd`, which reads it and is disabled by default on Ubuntu.
 
 `systemd-networkd` only manages interfaces matched by a `.network` file, so it won't interfere with NetworkManager.
 
@@ -39,6 +33,7 @@ sudo systemctl enable --now systemd-networkd
 
 ## Features
 
+- Installs for your robot with one command: `./<robot>/install.sh`
 - Runs your ROS 2 launch files automatically at boot
 - Waits for the network to be online before starting
 - Restarts the stack on failure after 5 seconds

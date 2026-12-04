@@ -8,8 +8,9 @@ Each robot has its own folder of files: `agilex_limo/` for an AgileX LIMO and `a
 
 | File                                      | Installed to                                  | Purpose                                                                                                              |
 | ----------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `agilex_limo/stack_startup.sh`            | `/usr/local/bin/stack_startup.sh`             | Shell script that runs your launch files in order (example: LIMO bringup, rosbridge and Nav2)                        |
 | `stack_startup@.service`                  | `/etc/systemd/system/stack_startup@.service`  | Systemd template service that runs `stack_startup.sh` as the user after the `@` once the network is online           |
+| `agilex_limo/stack_startup.sh`            | `/usr/local/bin/stack_startup.sh`             | Shell script that runs your launch files in order (example: LIMO bringup, rosbridge and Nav2)                        |
+| `agilex_scoutmini/stack_startup.sh`       | `/usr/local/bin/stack_startup.sh`             | Same for the SCOUT Mini (placeholder: add your launch files)                                                         |
 | `agilex_scoutmini/80-can-bringup.network` | `/etc/systemd/network/80-can-bringup.network` | Brings up `can0` at 500 kbit/s at boot and recovers from bus-off after 100 ms (optional, example: AgileX SCOUT Mini) |
 
 ## Installation

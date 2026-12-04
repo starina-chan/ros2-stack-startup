@@ -4,13 +4,14 @@ A set of systemd templates that start your robot's ROS 2 stack at boot with no l
 
 ![When the robot powers on, the CAN bus and network come up, then the startup service runs the robot stack and restarts it if it crashes](docs/images/overview.svg)
 
-Each robot has its own folder of files: `agilex_limo/` for an AgileX LIMO and `agilex_scoutmini/` for an AgileX SCOUT Mini. Copy one and edit it to fit your robot.
+Each robot has its own folder of files: `agilex_limo/` for an AgileX LIMO, `agilex_scoutmini/` for an AgileX SCOUT Mini and `unitree_go2/` for a Unitree Go2. Copy one and edit it to fit your robot.
 
 | File                                      | Installed to                                  | Purpose                                                                                                              |
 | ----------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `stack_startup@.service`                  | `/etc/systemd/system/stack_startup@.service`  | Systemd template service that runs `stack_startup.sh` as the user after the `@` once the network is online           |
 | `agilex_limo/stack_startup.sh`            | `/usr/local/bin/stack_startup.sh`             | Shell script that runs your launch files in order (example: LIMO bringup, rosbridge and Nav2)                        |
 | `agilex_scoutmini/stack_startup.sh`       | `/usr/local/bin/stack_startup.sh`             | Same for the SCOUT Mini (example: `scout_bringup` rosbridge, then navigation)                                        |
+| `unitree_go2/stack_startup.sh`            | `/usr/local/bin/stack_startup.sh`             | Same for the Go2 on ROS 2 Foxy with CycloneDDS (example: `go2_bringup` start, bridge and navigation)                 |
 | `agilex_scoutmini/80-can-bringup.network` | `/etc/systemd/network/80-can-bringup.network` | Brings up `can0` at 500 kbit/s at boot and recovers from bus-off after 100 ms (optional, example: AgileX SCOUT Mini) |
 
 ## Installation

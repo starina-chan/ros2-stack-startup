@@ -23,6 +23,8 @@ Installs as a system-wide template service in `/etc/systemd/system`. The user na
 
 Each `install.sh` is a short list of commands: it installs the robot's `stack_startup.sh` (mode `755`) and the shared `stack_startup@.service` (mode `644`), then enables and starts `stack_startup@$USER`. Installed files are owned by `root`, so only `sudo` can change what runs at boot.
 
+The robots are set up with desktop autologin, so the user's desktop session (and PulseAudio) starts when the robot powers on. The stack service itself starts at boot either way.
+
 ### CAN bus (optional)
 
 Only needed if your robot talks over CAN, like the SCOUT Mini. `./agilex_scoutmini/install.sh` also installs `80-can-bringup.network` to `/etc/systemd/network/` (mode `644`) and enables `systemd-networkd`, which reads it and is disabled by default on Ubuntu.
@@ -30,6 +32,10 @@ Only needed if your robot talks over CAN, like the SCOUT Mini. `./agilex_scoutmi
 `systemd-networkd` only manages interfaces matched by a `.network` file, so it won't interfere with NetworkManager.
 
 `RestartSec=100ms` restarts `can0` automatically 100 ms after it goes bus-off (too many bus errors), so the robot recovers without a reboot.
+
+### Audio (optional)
+
+A system service has no login session, so `agilex_limo/stack_startup.sh` points audio at the user's PulseAudio and waits up to 30 seconds for it. If it isn't ready by then, the stack starts without audio.
 
 ## Features
 
@@ -39,6 +45,7 @@ Only needed if your robot talks over CAN, like the SCOUT Mini. `./agilex_scoutmi
 - Restarts the stack on failure after 5 seconds
 - Stops cleanly with `SIGINT`, like pressing Ctrl+C
 - Optionally brings up the CAN bus at boot
+- Plays audio through the user's PulseAudio (example: AgileX LIMO)
 
 ## Usage
 

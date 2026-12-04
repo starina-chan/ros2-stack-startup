@@ -21,11 +21,11 @@ Installs as a system-wide template service in `/etc/systemd/system`. The user na
 ./agilex_limo/install.sh
 ```
 
-Each `install.sh` is a short list of commands: it copies the robot's `stack_startup.sh` and the shared `stack_startup@.service`, then enables and starts `stack_startup@$USER`.
+Each `install.sh` is a short list of commands: it installs the robot's `stack_startup.sh` (mode `755`) and the shared `stack_startup@.service` (mode `644`), then enables and starts `stack_startup@$USER`. Installed files are owned by `root`, so only `sudo` can change what runs at boot.
 
 ### CAN bus (optional)
 
-Only needed if your robot talks over CAN, like the SCOUT Mini. `./agilex_scoutmini/install.sh` also copies `80-can-bringup.network` to `/etc/systemd/network/` and enables `systemd-networkd`, which reads it and is disabled by default on Ubuntu.
+Only needed if your robot talks over CAN, like the SCOUT Mini. `./agilex_scoutmini/install.sh` also installs `80-can-bringup.network` to `/etc/systemd/network/` (mode `644`) and enables `systemd-networkd`, which reads it and is disabled by default on Ubuntu.
 
 `systemd-networkd` only manages interfaces matched by a `.network` file, so it won't interfere with NetworkManager.
 

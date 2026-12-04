@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-sudo cp stack_startup.sh /usr/local/bin/stack_startup.sh
-sudo cp ../stack_startup@.service /etc/systemd/system/
+sudo install -o root -g root -m 755 stack_startup.sh /usr/local/bin/
+sudo install -o root -g root -m 644 ../stack_startup@.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now "stack_startup@$USER"

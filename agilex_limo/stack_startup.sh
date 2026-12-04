@@ -11,7 +11,7 @@ ros2 launch limo_bringup limo_start.launch.py &
 sleep 5
 
 echo "Starting bridge launch file"
-ros2 launch rosbridge_server rosbridge_websocket_launch.xml &
+ros2 launch limo_bringup rosbridge.launch.py &
 sleep 5
 
 echo "Starting nav launch file"

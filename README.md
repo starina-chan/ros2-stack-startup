@@ -4,20 +4,20 @@ A set of systemd templates that start your robot's ROS 2 stack at boot with no l
 
 ![When the robot powers on, the CAN bus and network come up, then the startup service runs the robot stack and restarts it if it crashes](docs/images/overview.svg)
 
-The included files are an example for an AgileX LIMO and an AgileX SCOUT Mini. Edit them to fit your robot.
+Each robot has its own folder of files: `agilex_limo/` for an AgileX LIMO and `agilex_scoutmini/` for an AgileX SCOUT Mini. Copy one and edit it to fit your robot.
 
-| File                     | Installed to                                  | Purpose                                                                                                              |
-| ------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `stack_startup.sh`       | `/usr/local/bin/stack_startup.sh`             | Shell script that runs your launch files in order (example: LIMO bringup, rosbridge and Nav2)                        |
-| `stack_startup@.service` | `/etc/systemd/system/stack_startup@.service`  | Systemd template service that runs `stack_startup.sh` as the user after the `@` once the network is online           |
-| `80-can-bringup.network` | `/etc/systemd/network/80-can-bringup.network` | Brings up `can0` at 500 kbit/s at boot and recovers from bus-off after 100 ms (optional, example: AgileX SCOUT Mini) |
+| File                                      | Installed to                                  | Purpose                                                                                                              |
+| ----------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `agilex_limo/stack_startup.sh`            | `/usr/local/bin/stack_startup.sh`             | Shell script that runs your launch files in order (example: LIMO bringup, rosbridge and Nav2)                        |
+| `stack_startup@.service`                  | `/etc/systemd/system/stack_startup@.service`  | Systemd template service that runs `stack_startup.sh` as the user after the `@` once the network is online           |
+| `agilex_scoutmini/80-can-bringup.network` | `/etc/systemd/network/80-can-bringup.network` | Brings up `can0` at 500 kbit/s at boot and recovers from bus-off after 100 ms (optional, example: AgileX SCOUT Mini) |
 
 ## Installation
 
-Installs as a system-wide template service in `/etc/systemd/system`. The user name after the `@` is the user the stack runs as, so it works for any user. Run these from the repo root as the user that owns the ROS 2 workspace:
+Installs as a system-wide template service in `/etc/systemd/system`. The user name after the `@` is the user the stack runs as, so it works for any user. Run these from the repo root as the user that owns the ROS 2 workspace, replacing `agilex_limo` with your robot's folder:
 
 ```bash
-sudo cp stack_startup.sh /usr/local/bin/stack_startup.sh
+sudo cp agilex_limo/stack_startup.sh /usr/local/bin/stack_startup.sh
 sudo cp stack_startup@.service /etc/systemd/system/stack_startup@.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now stack_startup@$USER
@@ -28,7 +28,7 @@ sudo systemctl enable --now stack_startup@$USER
 Only needed if your robot talks over CAN. The file is read by `systemd-networkd`, which is disabled by default on Ubuntu, so enable it too:
 
 ```bash
-sudo cp 80-can-bringup.network /etc/systemd/network/80-can-bringup.network
+sudo cp agilex_scoutmini/80-can-bringup.network /etc/systemd/network/80-can-bringup.network
 sudo systemctl enable --now systemd-networkd
 ```
 

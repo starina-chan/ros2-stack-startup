@@ -1,10 +1,10 @@
 [Unit]
-Description=Automatic Stack Startup
+Description=Automatic Stack Startup for %i
 Wants=network-online.target
 After=network-online.target
 
 [Service]
-User=agilex
+User=%i
 ExecStart=/usr/local/bin/stack_startup.sh
 Restart=on-failure
 RestartSec=5

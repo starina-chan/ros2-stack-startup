@@ -9,18 +9,18 @@ The included files are an example for an AgileX LIMO and an AgileX SCOUT Mini. E
 | File                     | Installed to                                  | Purpose                                                                                                              |
 | ------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `stack_startup.sh`       | `/usr/local/bin/stack_startup.sh`             | Shell script that runs your launch files in order (example: LIMO bringup, rosbridge and Nav2)                        |
-| `stack_startup.service`  | `/etc/systemd/system/stack_startup.service`   | Systemd service that runs `stack_startup.sh` as your user once the network is online (example: `agilex`)             |
+| `stack_startup@.service` | `/etc/systemd/system/stack_startup@.service`  | Systemd template service that runs `stack_startup.sh` as the user after the `@` once the network is online           |
 | `80-can-bringup.network` | `/etc/systemd/network/80-can-bringup.network` | Brings up `can0` at 500 kbit/s at boot and recovers from bus-off after 100 ms (optional, example: AgileX SCOUT Mini) |
 
 ## Installation
 
-Installs as a system-wide service in `/etc/systemd/system`. Run these from the repo root:
+Installs as a system-wide template service in `/etc/systemd/system`. The user name after the `@` is the user the stack runs as, so it works for any user. Run these from the repo root as the user that owns the ROS 2 workspace:
 
 ```bash
 sudo cp stack_startup.sh /usr/local/bin/stack_startup.sh
-sudo cp stack_startup.service /etc/systemd/system/stack_startup.service
+sudo cp stack_startup@.service /etc/systemd/system/stack_startup@.service
 sudo systemctl daemon-reload
-sudo systemctl enable --now stack_startup.service
+sudo systemctl enable --now stack_startup@$USER
 ```
 
 ### CAN bus (optional)
@@ -48,17 +48,17 @@ sudo systemctl enable --now systemd-networkd
 
 ```bash
 # check status
-systemctl status stack_startup.service
+systemctl status stack_startup@$USER
 
 # check logs
-journalctl -u stack_startup.service -f
+journalctl -u stack_startup@$USER -f
 
 # restart service
-sudo systemctl restart stack_startup.service
+sudo systemctl restart stack_startup@$USER
 
 # start service
-sudo systemctl start stack_startup.service
+sudo systemctl start stack_startup@$USER
 
 # stop service
-sudo systemctl stop stack_startup.service
+sudo systemctl stop stack_startup@$USER
 ```

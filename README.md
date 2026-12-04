@@ -21,7 +21,9 @@ Installs as a system-wide template service in `/etc/systemd/system`. The user na
 ./agilex_limo/install.sh
 ```
 
-Each `install.sh` is a short list of commands: it installs the robot's `stack_startup.sh` (mode `755`) and the shared `stack_startup@.service` (mode `644`), then enables and starts `stack_startup@$USER`. Installed files are owned by `root`, so only `sudo` can change what runs at boot.
+Each `install.sh` is a short list of commands: it installs the robot's `stack_startup.sh` (mode `755`) and the shared `stack_startup@.service` (mode `644`), then enables and (re)starts `stack_startup@$USER`. Installed files are owned by `root`, so only `sudo` can change what runs at boot.
+
+After editing your robot's files, run its `install.sh` again to apply the changes. It restarts the stack, so don't run it while the robot is moving.
 
 The robots are set up with desktop autologin, so the user's desktop session (and PulseAudio) starts when the robot powers on. The stack service itself starts at boot either way.
 
